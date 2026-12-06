@@ -1,0 +1,242 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 1024 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Modern Operating Systems  |  Prof. Neha Kulkarni) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 1: Kernel & Process Architecture) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (1.1 User Mode vs. Kernel Mode) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Modern CPUs isolate hardware access via privilege rings. User processes invoke) Tj
+54 638 Td (system calls through controlled trap gates into the kernel.) Tj
+54 618 Td (A Process Control Block \(PCB\) tracks PID, registers, open file descriptors,) Tj
+54 598 Td (and virtual memory page table roots.) Tj
+ET
+0.95 0.96 0.98 rg 54 574 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 578 Td (pid_t pid = fork\(\); if \(pid == 0\) execve\("/bin/sh", argv, envp\);) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 1 of 6) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 755 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Modern Operating Systems  |  Prof. Neha Kulkarni) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 2: CPU Scheduling & Threads) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (2.1 Preemptive Scheduling) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Round-Robin assigns time quanta; Completely Fair Scheduler \(CFS\) balances) Tj
+54 638 Td (virtual runtime across red-black task trees.) Tj
+54 618 Td (Threads share address space and heap while keeping private stacks and registers.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 2 of 6) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 941 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Modern Operating Systems  |  Prof. Neha Kulkarni) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 3: Concurrency & Deadlocks) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (3.1 Mutual Exclusion & Semaphores) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Race conditions occur when unsynchronized threads interleave shared writes.) Tj
+54 638 Td (Deadlock requires four Coffman conditions: mutual exclusion, hold-and-wait,) Tj
+54 618 Td (no preemption, and circular wait.) Tj
+ET
+0.95 0.96 0.98 rg 54 594 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 598 Td (mutex.lock\(\); try { criticalSection\(\) } finally { mutex.unlock\(\) }) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 3 of 6) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 772 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Modern Operating Systems  |  Prof. Neha Kulkarni) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 4: Virtual Memory & Paging) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (4.1 Address Translation & TLB) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Multi-level page tables map 4KB virtual pages to physical frames.) Tj
+54 638 Td (The Translation Lookaside Buffer \(TLB\) caches recent translations in silicon.) Tj
+54 618 Td (Page faults trigger demand paging or copy-on-write frame duplication.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 4 of 6) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 681 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Modern Operating Systems  |  Prof. Neha Kulkarni) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 5: File Systems & Storage) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (5.1 Inodes & Journaling) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (POSIX file systems separate directory entries from metadata inodes.) Tj
+54 638 Td (Write-ahead journaling protects metadata consistency across sudden power loss.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 5 of 6) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 701 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Modern Operating Systems  |  Prof. Neha Kulkarni) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 6: Linux & Android Kernel Notes) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (6.1 Binder IPC & Sandboxing) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Android assigns each app a distinct Linux UID and enforces SELinux policies.) Tj
+54 638 Td (Binder performs zero-copy shared-memory transactions across process boundaries.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 6 of 6) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000149 00000 n 
+0000000224 00000 n 
+0000000294 00000 n 
+0000000362 00000 n 
+0000001438 00000 n 
+0000001584 00000 n 
+0000002390 00000 n 
+0000002536 00000 n 
+0000003529 00000 n 
+0000003677 00000 n 
+0000004501 00000 n 
+0000004649 00000 n 
+0000005382 00000 n 
+0000005530 00000 n 
+0000006283 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+6431
+%%EOF

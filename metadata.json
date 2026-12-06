@@ -1,0 +1,6 @@
+{
+  "name": "StudyShelf",
+  "description": "Student E-Book reading and download platform with online PDF reader, rewarded reading access, paid downloads, and built-in admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

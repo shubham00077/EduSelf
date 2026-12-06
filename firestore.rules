@@ -1,0 +1,526 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'shubhamjan297@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSuperAdmin() {
+      return isBootstrappedAdmin() || (
+        isAdmin() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'SUPER_ADMIN'
+      );
+    }
+
+    function isValidId(val) {
+      return val is string && val.size() >= 1 && val.size() <= 128 && val.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasOnly([
+          'uid', 'fullName', 'email', 'role', 'avatarUri',
+          'mobileNumber', 'college', 'courseDegree', 'suspended', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role in ['STUDENT', 'ADMIN', 'SUPER_ADMIN']
+        && (!('avatarUri' in data) || (data.avatarUri is string && data.avatarUri.size() <= 600))
+        && data.mobileNumber is string && data.mobileNumber.size() <= 30
+        && data.college is string && data.college.size() <= 120
+        && data.courseDegree is string && data.courseDegree.size() <= 120
+        && data.suspended is bool
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasOnly(['uid', 'role', 'grantedBy', 'createdAt'])
+        && isValidId(data.uid)
+        && data.role in ['ADMIN', 'SUPER_ADMIN']
+        && isValidId(data.grantedBy)
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasOnly(['name', 'iconKey', 'displayOrder', 'enabled', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.iconKey is string && data.iconKey.size() >= 1 && data.iconKey.size() <= 40
+        && data.displayOrder is int && data.displayOrder >= 0 && data.displayOrder <= 999
+        && data.enabled is bool
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSubcategory(data) {
+      return data.keys().hasOnly(['categoryId', 'name', 'enabled'])
+        && isValidId(data.categoryId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.enabled is bool;
+    }
+
+    function isValidBook(data) {
+      return data.keys().hasOnly([
+          'title', 'author', 'description', 'categoryId', 'categoryName', 'subcategoryName',
+          'publisher', 'publicationYear', 'language', 'totalPages', 'fileSizeLabel',
+          'isbn', 'keywords', 'coverKey', 'coverUri', 'pdfSourceType', 'pdfPathOrUri',
+          'downloadPriceInr', 'freeDownload', 'onlineReadingEnabled', 'published',
+          'featured', 'trending', 'ratingAvg', 'ratingCount', 'readCount', 'downloadCount',
+          'copyrightConfirmed', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && data.author is string && data.author.size() >= 2 && data.author.size() <= 100
+        && data.description is string && data.description.size() <= 2000
+        && isValidId(data.categoryId)
+        && data.categoryName is string && data.categoryName.size() >= 1 && data.categoryName.size() <= 80
+        && (!('subcategoryName' in data) || (data.subcategoryName is string && data.subcategoryName.size() <= 80))
+        && data.publisher is string && data.publisher.size() <= 120
+        && data.publicationYear is int && data.publicationYear >= 1900 && data.publicationYear <= 2100
+        && data.language is string && data.language.size() >= 1 && data.language.size() <= 40
+        && data.totalPages is int && data.totalPages >= 1 && data.totalPages <= 10000
+        && data.fileSizeLabel is string && data.fileSizeLabel.size() <= 30
+        && (!('isbn' in data) || (data.isbn is string && data.isbn.size() <= 40))
+        && (!('keywords' in data) || (data.keywords is string && data.keywords.size() <= 300))
+        && data.coverKey is string && data.coverKey.size() <= 40
+        && (!('coverUri' in data) || (data.coverUri is string && data.coverUri.size() <= 600))
+        && data.pdfSourceType in ['ASSET', 'LOCAL_URI', 'REMOTE_URL']
+        && data.pdfPathOrUri is string && data.pdfPathOrUri.size() >= 1 && data.pdfPathOrUri.size() <= 600
+        && data.downloadPriceInr is int && data.downloadPriceInr >= 0 && data.downloadPriceInr <= 100000
+        && data.freeDownload is bool
+        && data.onlineReadingEnabled is bool
+        && data.published is bool
+        && data.featured is bool
+        && data.trending is bool
+        && data.ratingAvg is number && data.ratingAvg >= 0 && data.ratingAvg <= 5
+        && data.ratingCount is int && data.ratingCount >= 0
+        && data.readCount is int && data.readCount >= 0
+        && data.downloadCount is int && data.downloadCount >= 0
+        && data.copyrightConfirmed is bool
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasOnly(['bookId', 'userId', 'userName', 'rating', 'comment', 'createdAt'])
+        && isValidId(data.bookId)
+        && isValidId(data.userId)
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 800
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidProgress(data) {
+      return data.keys().hasOnly([
+          'bookId', 'currentPage', 'totalPages', 'continuousScroll', 'nightMode', 'lastReadAt'
+        ])
+        && isValidId(data.bookId)
+        && data.currentPage is int && data.currentPage >= 0 && data.currentPage <= 10000
+        && data.totalPages is int && data.totalPages >= 1 && data.totalPages <= 10000
+        && data.continuousScroll is bool
+        && data.nightMode is bool
+        && isValidTimestamp(data.lastReadAt);
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasOnly(['bookId', 'bookTitle', 'pageNumber', 'note', 'createdAt'])
+        && isValidId(data.bookId)
+        && data.bookTitle is string && data.bookTitle.size() >= 1 && data.bookTitle.size() <= 140
+        && data.pageNumber is int && data.pageNumber >= 0 && data.pageNumber <= 10000
+        && data.note is string && data.note.size() <= 300
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCredit(data) {
+      return data.keys().hasOnly([
+          'freeSecondsRemaining', 'bonusSecondsRemaining', 'dailyRewardsClaimed',
+          'lastResetDate', 'lastRewardAtMillis', 'expiresAtMillis', 'updatedAt'
+        ])
+        && data.freeSecondsRemaining is int && data.freeSecondsRemaining >= 0 && data.freeSecondsRemaining <= 86400
+        && data.bonusSecondsRemaining is int && data.bonusSecondsRemaining >= 0 && data.bonusSecondsRemaining <= 604800
+        && data.dailyRewardsClaimed is int && data.dailyRewardsClaimed >= 0 && data.dailyRewardsClaimed <= 50
+        && data.lastResetDate is string && data.lastResetDate.size() == 10
+        && data.lastRewardAtMillis is int && data.lastRewardAtMillis >= 0
+        && data.expiresAtMillis is int && data.expiresAtMillis >= 0
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDownload(data) {
+      return data.keys().hasOnly(['bookId', 'bookTitle', 'localFilePath', 'fileSizeBytes', 'downloadedAt'])
+        && isValidId(data.bookId)
+        && data.bookTitle is string && data.bookTitle.size() >= 1 && data.bookTitle.size() <= 140
+        && data.localFilePath is string && data.localFilePath.size() >= 1 && data.localFilePath.size() <= 500
+        && data.fileSizeBytes is int && data.fileSizeBytes >= 0
+        && isValidTimestamp(data.downloadedAt);
+    }
+
+    function isValidReadingSession(data) {
+      return data.keys().hasOnly(['userId', 'bookId', 'bookTitle', 'durationSeconds', 'startedAt'])
+        && isValidId(data.userId)
+        && isValidId(data.bookId)
+        && data.bookTitle is string && data.bookTitle.size() >= 1 && data.bookTitle.size() <= 140
+        && data.durationSeconds is int && data.durationSeconds >= 1 && data.durationSeconds <= 86400
+        && isValidTimestamp(data.startedAt);
+    }
+
+    function isValidRewardEvent(data) {
+      return data.keys().hasOnly([
+          'userId', 'userName', 'rewardTransactionId', 'adUnitId',
+          'grantedSeconds', 'verified', 'failureReason', 'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80
+        && data.rewardTransactionId is string && data.rewardTransactionId.size() >= 4 && data.rewardTransactionId.size() <= 100
+        && data.adUnitId is string && data.adUnitId.size() >= 4 && data.adUnitId.size() <= 100
+        && data.grantedSeconds is int && data.grantedSeconds >= 0 && data.grantedSeconds <= 7200
+        && data.verified is bool
+        && (!('failureReason' in data) || (data.failureReason is string && data.failureReason.size() <= 200))
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidPurchase(data) {
+      return data.keys().hasOnly(['userId', 'bookId', 'bookTitle', 'amountInr', 'paymentId', 'purchasedAt'])
+        && isValidId(data.userId)
+        && isValidId(data.bookId)
+        && data.bookTitle is string && data.bookTitle.size() >= 1 && data.bookTitle.size() <= 140
+        && data.amountInr is int && data.amountInr >= 0 && data.amountInr <= 100000
+        && isValidId(data.paymentId)
+        && isValidTimestamp(data.purchasedAt);
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasOnly([
+          'userId', 'userName', 'userEmail', 'bookId', 'bookTitle', 'amountInr',
+          'paymentMethod', 'gatewayReference', 'receiptNumber', 'status', 'refundStatus', 'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80
+        && data.userEmail is string && data.userEmail.size() >= 3 && data.userEmail.size() <= 160
+        && isValidId(data.bookId)
+        && data.bookTitle is string && data.bookTitle.size() >= 1 && data.bookTitle.size() <= 140
+        && data.amountInr is int && data.amountInr >= 0 && data.amountInr <= 100000
+        && data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 50
+        && data.gatewayReference is string && data.gatewayReference.size() >= 4 && data.gatewayReference.size() <= 80
+        && data.receiptNumber is string && data.receiptNumber.size() >= 4 && data.receiptNumber.size() <= 60
+        && data.status in ['SUCCESS', 'FAILED', 'REFUNDED']
+        && data.refundStatus in ['NONE', 'REQUESTED', 'REFUNDED']
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasOnly(['targetUserId', 'title', 'message', 'categoryTag', 'createdAt'])
+        && data.targetUserId is string && data.targetUserId.size() >= 1 && data.targetUserId.size() <= 128
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 600
+        && data.categoryTag is string && data.categoryTag.size() >= 1 && data.categoryTag.size() <= 40
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasOnly([
+          'userId', 'userName', 'userEmail', 'type', 'subject',
+          'description', 'bookId', 'status', 'adminReply', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80
+        && data.userEmail is string && data.userEmail.size() >= 3 && data.userEmail.size() <= 160
+        && data.type in ['Support', 'Copyright Complaint']
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 140
+        && data.description is string && data.description.size() >= 6 && data.description.size() <= 1500
+        && (!('bookId' in data) || isValidId(data.bookId))
+        && data.status in ['OPEN', 'IN_REVIEW', 'RESOLVED']
+        && data.adminReply is string && data.adminReply.size() <= 1000
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasOnly(['adminId', 'adminName', 'action', 'targetSummary', 'createdAt'])
+        && isValidId(data.adminId)
+        && data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 80
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 60
+        && data.targetSummary is string && data.targetSummary.size() >= 1 && data.targetSummary.size() <= 300
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidHomeBanner(data) {
+      return data.keys().hasOnly([
+          'imagePresetKey', 'imageUrl', 'linkedBookId', 'displayOrder', 'active', 'createdAt'
+        ])
+        && data.imagePresetKey is string && data.imagePresetKey.size() >= 1 && data.imagePresetKey.size() <= 40
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 600))
+        && (!('linkedBookId' in data) || isValidId(data.linkedBookId))
+        && data.displayOrder is int && data.displayOrder >= 0 && data.displayOrder <= 999
+        && data.active is bool
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidPlatformSettings(data) {
+      return data.keys().hasOnly([
+          'platformName', 'appVersion', 'supportEmail', 'privacyPolicyUrl', 'termsUrl',
+          'maxPdfUploadMb', 'rewardedAdsEnabled', 'rewardMinutesPerAd', 'maxRewardedAdsPerDay',
+          'dailyFreeReadingMinutes', 'rewardCooldownSeconds', 'rewardExpirationHours',
+          'rewardedAdUnitId', 'bannerAdsEnabled', 'bannerAdUnitId', 'bannerOnHome',
+          'bannerOnExplore', 'bannerOnDetails', 'bannerOnReader', 'playBillingEnabled',
+          'upiEnabled', 'razorpayEnabled'
+        ])
+        && data.platformName is string && data.platformName.size() >= 2 && data.platformName.size() <= 60
+        && data.appVersion is string && data.appVersion.size() >= 1 && data.appVersion.size() <= 20
+        && data.supportEmail is string && data.supportEmail.size() >= 3 && data.supportEmail.size() <= 120
+        && data.privacyPolicyUrl is string && data.privacyPolicyUrl.size() <= 240
+        && data.termsUrl is string && data.termsUrl.size() <= 240
+        && data.maxPdfUploadMb is int && data.maxPdfUploadMb >= 1 && data.maxPdfUploadMb <= 500
+        && data.rewardedAdsEnabled is bool
+        && data.rewardMinutesPerAd is int && data.rewardMinutesPerAd >= 1 && data.rewardMinutesPerAd <= 180
+        && data.maxRewardedAdsPerDay is int && data.maxRewardedAdsPerDay >= 1 && data.maxRewardedAdsPerDay <= 50
+        && data.dailyFreeReadingMinutes is int && data.dailyFreeReadingMinutes >= 0 && data.dailyFreeReadingMinutes <= 240
+        && data.rewardCooldownSeconds is int && data.rewardCooldownSeconds >= 0 && data.rewardCooldownSeconds <= 3600
+        && data.rewardExpirationHours is int && data.rewardExpirationHours >= 1 && data.rewardExpirationHours <= 720
+        && data.rewardedAdUnitId is string && data.rewardedAdUnitId.size() <= 120
+        && data.bannerAdsEnabled is bool
+        && data.bannerAdUnitId is string && data.bannerAdUnitId.size() <= 120
+        && data.bannerOnHome is bool
+        && data.bannerOnExplore is bool
+        && data.bannerOnDetails is bool
+        && data.bannerOnReader is bool
+        && data.playBillingEnabled is bool
+        && data.upiEnabled is bool
+        && (!('razorpayEnabled' in data) || data.razorpayEnabled is bool);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isValidUser(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.suspended == false
+        && ((request.resource.data.role == 'SUPER_ADMIN' && isBootstrappedAdmin())
+            || request.resource.data.role == 'STUDENT');
+      allow update: if (
+          isOwner(userId)
+          && isValidUser(request.resource.data)
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.suspended == resource.data.suspended
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'fullName', 'avatarUri', 'mobileNumber', 'college', 'courseDegree', 'updatedAt'
+            ])
+        ) || (
+          isAdmin()
+          && userId != request.auth.uid
+          && resource.data.role != 'SUPER_ADMIN'
+          && isValidUser(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['suspended', 'updatedAt'])
+        ) || (
+          isSuperAdmin()
+          && userId != request.auth.uid
+          && resource.data.role != 'SUPER_ADMIN'
+          && request.resource.data.role in ['STUDENT', 'ADMIN']
+          && isValidUser(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'updatedAt'])
+        );
+      allow delete: if false;
+
+      match /reading_progress/{bookId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create, update: if isOwner(userId)
+          && isValidProgress(request.resource.data)
+          && request.resource.data.bookId == bookId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidBookmark(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /reading_credits/{creditId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create, update: if isOwner(userId)
+          && creditId == 'current'
+          && isValidCredit(request.resource.data);
+        allow delete: if false;
+      }
+
+      match /downloads/{bookId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && isValidDownload(request.resource.data)
+          && request.resource.data.bookId == bookId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /notification_reads/{notifId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['readAt'])
+          && isValidTimestamp(request.resource.data.readAt);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isOwner(adminUid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isSuperAdmin() && isValidAdminMarker(request.resource.data) && request.resource.data.uid == adminUid;
+      allow delete: if isSuperAdmin() && adminUid != request.auth.uid;
+    }
+
+    match /categories/{categoryId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() && isValidCategory(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /subcategories/{subcategoryId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() && isValidSubcategory(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /books/{bookId} {
+      allow get: if isSignedIn() && (resource == null || resource.data.published == true || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.published == true);
+      allow create: if isAdmin() && isValidBook(request.resource.data);
+      allow update: if isAdmin()
+        && isValidBook(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+
+      match /reviews/{reviewerUid} {
+        allow read: if isSignedIn();
+        allow create: if isOwner(reviewerUid)
+          && isValidReview(request.resource.data)
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.bookId == bookId;
+        allow update: if isOwner(reviewerUid)
+          && isValidReview(request.resource.data)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.bookId == resource.data.bookId
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(reviewerUid) || isAdmin();
+      }
+    }
+
+    match /purchases/{purchaseId} {
+      allow get: if isAdmin() || (isSignedIn() && (purchaseId.matches('^' + request.auth.uid + '_.*') || (resource != null && resource.data.userId == request.auth.uid)));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && purchaseId == (request.auth.uid + '_' + request.resource.data.bookId)
+        && isValidPurchase(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /payments/{paymentId} {
+      allow get: if isAdmin() || (isSignedIn() && resource != null && resource.data.userId == request.auth.uid);
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && isValidPayment(request.resource.data);
+      allow update: if isAdmin()
+        && isValidPayment(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'refundStatus']);
+      allow delete: if false;
+    }
+
+    match /reading_sessions/{sessionId} {
+      allow get: if isAdmin() || (isSignedIn() && resource != null && resource.data.userId == request.auth.uid);
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && isValidReadingSession(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /reward_events/{eventId} {
+      allow get: if isAdmin() || (isSignedIn() && (eventId.matches('^' + request.auth.uid + '_.*') || (resource != null && resource.data.userId == request.auth.uid)));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && eventId == (request.auth.uid + '_' + request.resource.data.rewardTransactionId)
+        && isValidRewardEvent(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /notifications/{notifId} {
+      allow get: if isAdmin() || (isSignedIn() && resource != null && (resource.data.targetUserId == request.auth.uid || resource.data.targetUserId == '__ALL__'));
+      allow list: if isAdmin() || (isSignedIn() && (resource.data.targetUserId == request.auth.uid || resource.data.targetUserId == '__ALL__'));
+      allow create: if (isAdmin() || (isSignedIn() && request.resource.data.targetUserId == request.auth.uid))
+        && isValidNotification(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /support_tickets/{ticketId} {
+      allow get: if isAdmin() || (isSignedIn() && resource != null && resource.data.userId == request.auth.uid);
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'OPEN'
+        && request.resource.data.adminReply == ''
+        && isValidSupportTicket(request.resource.data);
+      allow update: if isAdmin()
+        && isValidSupportTicket(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'adminReply', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /admin_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.adminId == request.auth.uid
+        && isValidAdminLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /home_banners/{bannerId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() && isValidHomeBanner(request.resource.data);
+      allow update: if isAdmin()
+        && isValidHomeBanner(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /platform_settings/{settingId} {
+      allow get: if isSignedIn() && settingId == 'global';
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && settingId == 'global' && isValidPlatformSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

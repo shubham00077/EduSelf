@@ -1,0 +1,342 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 1417 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 1: Asymptotic Analysis) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (1.1 Why Complexity Matters) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Analyzing algorithm efficiency lets engineers predict how execution time and) Tj
+54 638 Td (memory scale as input size n grows toward millions of records.) Tj
+54 618 Td (Big-O gives an asymptotic upper bound, Omega gives a lower bound, and Theta) Tj
+54 598 Td (bounds growth tightly from both sides.) Tj
+ET
+0.95 0.96 0.98 rg 54 574 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 578 Td (T\(n\) = 2 * T\(n/2\) + O\(n\)  ==>  O\(n log n\) via Master Theorem) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 558 Td (1.2 Common Growth Classes) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 538 Td (O\(1\) Constant: Hash table lookup and array indexing.) Tj
+54 518 Td (O\(log n\) Logarithmic: Binary search and balanced BST queries.) Tj
+54 498 Td (O\(n log n\) Linearithmic: Merge Sort, Heapsort, and FFT.) Tj
+54 478 Td (O\(n^2\) Quadratic: Naive nested loops and unoptimized selection sort.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 1 of 8) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1152 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 2: Arrays, Stacks & Queues) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (2.1 Contiguous Memory vs. Linked Nodes) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Arrays provide O\(1\) random access and strong CPU cache locality, while) Tj
+54 638 Td (dynamic arrays double capacity to guarantee amortized O\(1\) append time.) Tj
+54 618 Td (Stacks enforce LIFO ordering for call frames, expression parsing, and DFS.) Tj
+ET
+0.95 0.96 0.98 rg 54 594 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 598 Td (fun push\(x: Int\) { if \(size == cap\) resize\(cap * 2\); data[size++] = x }) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 578 Td (Queues enforce FIFO ordering for BFS traversal and job scheduling.) Tj
+54 558 Td (Circular buffers eliminate element shifting in bounded ring queues.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 2 of 8) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1069 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 3: Balanced Search Trees) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (3.1 AVL and Red-Black Trees) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Standard binary search trees can degenerate to O\(n\) height on sorted input.) Tj
+54 638 Td (Self-balancing trees maintain O\(log n\) height using local rotations.) Tj
+54 618 Td (Red-Black trees bound longest root-to-leaf path to at most 2x shortest path.) Tj
+ET
+0.95 0.96 0.98 rg 54 594 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 598 Td (rotateLeft\(node\): right = node.right; node.right = right.left; right.left = node) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 578 Td (B-Trees generalize balanced trees for disk pages and database indexes.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 3 of 8) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 946 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 4: Hashing & Priority Queues) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (4.1 Collision Resolution) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Separate chaining stores linked buckets; open addressing probes linearly or) Tj
+54 638 Td (quadratically to keep data cache-friendly in a single contiguous table.) Tj
+/F1 13 Tf 0.06 0.11 0.21 rg 54 618 Td (4.2 Binary Heaps) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 598 Td (A min-heap stores parent at \(i-1\)/2 with children at 2i+1 and 2i+2.) Tj
+54 578 Td (Insertion and extract-min both execute in O\(log n\) worst-case time.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 4 of 8) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 981 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 5: Graph Algorithms) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (5.1 Traversal & Shortest Paths) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (BFS discovers unweighted shortest paths in O\(V + E\) using a FIFO queue.) Tj
+54 638 Td (Dijkstra computes non-negative shortest paths in O\(\(V + E\) log V\) via min-heap.) Tj
+ET
+0.95 0.96 0.98 rg 54 614 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 618 Td (if \(dist[u] + w < dist[v]\) { dist[v] = dist[u] + w; pq.add\(v to dist[v]\) }) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 598 Td (Bellman-Ford handles negative edge weights and detects negative cycles.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 5 of 8) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 950 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 6: Dynamic Programming) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (6.1 Optimal Substructure & Overlapping Subproblems) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Memoization caches top-down recursive subproblems; tabulation fills a) Tj
+54 638 Td (bottom-up DP table in topological dependency order.) Tj
+54 618 Td (Classic problems: 0/1 Knapsack, Longest Common Subsequence, Edit Distance.) Tj
+ET
+0.95 0.96 0.98 rg 54 594 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 598 Td (dp[i][w] = max\(dp[i-1][w], val[i] + dp[i-1][w - wt[i]]\)) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 6 of 8) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 909 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 7: Greedy & Divide-and-Conquer) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (7.1 Exchange Arguments) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Greedy choices are valid when a locally optimal step preserves global optimality.) Tj
+54 638 Td (Examples: Huffman coding, Kruskal MST with Disjoint Set Union, interval scheduling.) Tj
+ET
+0.95 0.96 0.98 rg 54 614 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 618 Td (find\(x\) = if \(parent[x] == x\) x else find\(parent[x]\).also { parent[x] = it }) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 7 of 8) Tj
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 848 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Data Structures & Algorithms  |  Dr. Aarav Mehta) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 8: Practice Problems & Key Takeaways) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (8.1 Review Checklist) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (1. Prove loop invariants before optimizing micro-operations.) Tj
+54 638 Td (2. Compare space-time trade-offs across adjacency lists vs. matrices.) Tj
+54 618 Td (3. Benchmark cache performance alongside asymptotic Big-O bounds.) Tj
+54 598 Td (Exercise: Implement an LRU Cache in O\(1\) using HashMap + Doubly Linked List.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 8 of 8) Tj
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 20 0 R >>
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000163 00000 n 
+0000000238 00000 n 
+0000000308 00000 n 
+0000000376 00000 n 
+0000001845 00000 n 
+0000001991 00000 n 
+0000003195 00000 n 
+0000003341 00000 n 
+0000004463 00000 n 
+0000004611 00000 n 
+0000005609 00000 n 
+0000005757 00000 n 
+0000006790 00000 n 
+0000006938 00000 n 
+0000007940 00000 n 
+0000008088 00000 n 
+0000009049 00000 n 
+0000009197 00000 n 
+0000010097 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+10245
+%%EOF

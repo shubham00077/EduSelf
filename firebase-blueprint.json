@@ -1,0 +1,428 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated student or admin profile in StudyShelf",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Full display name" },
+        "email": { "type": "string", "description": "Verified account email" },
+        "role": { "type": "string", "enum": ["STUDENT", "ADMIN", "SUPER_ADMIN"] },
+        "avatarUri": { "type": "string", "description": "Optional avatar photo URI" },
+        "mobileNumber": { "type": "string" },
+        "college": { "type": "string" },
+        "courseDegree": { "type": "string" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "fullName", "email", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Elevated admin authorization marker keyed by UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "SUPER_ADMIN"] },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedBy", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic subject category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconKey", "displayOrder", "enabled", "createdAt"]
+    },
+    "Subcategory": {
+      "title": "Subcategory",
+      "description": "Subject subcategory linked to a parent category",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string" },
+        "name": { "type": "string" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["categoryId", "name", "enabled"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Academic E-Book catalog entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "subcategoryName": { "type": "string" },
+        "publisher": { "type": "string" },
+        "publicationYear": { "type": "integer" },
+        "language": { "type": "string" },
+        "totalPages": { "type": "integer" },
+        "fileSizeLabel": { "type": "string" },
+        "isbn": { "type": "string" },
+        "keywords": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "coverUri": { "type": "string" },
+        "pdfSourceType": { "type": "string", "enum": ["ASSET", "LOCAL_URI", "REMOTE_URL"] },
+        "pdfPathOrUri": { "type": "string" },
+        "downloadPriceInr": { "type": "integer" },
+        "freeDownload": { "type": "boolean" },
+        "onlineReadingEnabled": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "readCount": { "type": "integer" },
+        "downloadCount": { "type": "integer" },
+        "copyrightConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "author", "description", "categoryId", "categoryName",
+        "publisher", "publicationYear", "language", "totalPages", "fileSizeLabel",
+        "coverKey", "pdfSourceType", "pdfPathOrUri", "downloadPriceInr",
+        "freeDownload", "onlineReadingEnabled", "published", "featured",
+        "trending", "ratingAvg", "ratingCount", "readCount", "downloadCount",
+        "copyrightConfirmed", "createdAt", "updatedAt"
+      ]
+    },
+    "BookReview": {
+      "title": "BookReview",
+      "description": "Student rating and review on a book",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "ReadingProgress": {
+      "title": "ReadingProgress",
+      "description": "Per-user reading progress and reader preferences for a book",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string" },
+        "currentPage": { "type": "integer" },
+        "totalPages": { "type": "integer" },
+        "continuousScroll": { "type": "boolean" },
+        "nightMode": { "type": "boolean" },
+        "lastReadAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "currentPage", "totalPages", "continuousScroll", "nightMode", "lastReadAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Per-user PDF page bookmark",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "pageNumber": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "bookTitle", "pageNumber", "note", "createdAt"]
+    },
+    "ReadingCredit": {
+      "title": "ReadingCredit",
+      "description": "Daily free and rewarded bonus reading seconds balance",
+      "type": "object",
+      "properties": {
+        "freeSecondsRemaining": { "type": "integer" },
+        "bonusSecondsRemaining": { "type": "integer" },
+        "dailyRewardsClaimed": { "type": "integer" },
+        "lastResetDate": { "type": "string" },
+        "lastRewardAtMillis": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "freeSecondsRemaining", "bonusSecondsRemaining", "dailyRewardsClaimed",
+        "lastResetDate", "lastRewardAtMillis", "expiresAtMillis", "updatedAt"
+      ]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "User-owned offline PDF vault entry",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "localFilePath": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "downloadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "bookTitle", "localFilePath", "fileSizeBytes", "downloadedAt"]
+    },
+    "NotificationRead": {
+      "title": "NotificationRead",
+      "description": "Per-user marker for read notifications",
+      "type": "object",
+      "properties": {
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["readAt"]
+    },
+    "ReadingSession": {
+      "title": "ReadingSession",
+      "description": "Completed reading session telemetry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "startedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "bookTitle", "durationSeconds", "startedAt"]
+    },
+    "AdRewardEvent": {
+      "title": "AdRewardEvent",
+      "description": "Verified rewarded ad transaction with replay protection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rewardTransactionId": { "type": "string" },
+        "adUnitId": { "type": "string" },
+        "grantedSeconds": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "failureReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "rewardTransactionId", "adUnitId", "grantedSeconds", "verified", "createdAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Permanent E-Book entitlement",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "paymentId": { "type": "string" },
+        "purchasedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "bookTitle", "amountInr", "paymentId", "purchasedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction and invoice record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "gatewayReference": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUCCESS", "FAILED", "REFUNDED"] },
+        "refundStatus": { "type": "string", "enum": ["NONE", "REQUESTED", "REFUNDED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "userName", "userEmail", "bookId", "bookTitle", "amountInr",
+        "paymentMethod", "gatewayReference", "receiptNumber", "status", "refundStatus", "createdAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Broadcast or targeted student notification",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string", "description": "User UID or __ALL__ for broadcasts" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "categoryTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "title", "message", "categoryTag", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Student help or copyright complaint ticket",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "type": { "type": "string", "enum": ["Support", "Copyright Complaint"] },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "bookId": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "type", "subject", "description", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Immutable admin audit log entry",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminName", "action", "targetSummary", "createdAt"]
+    },
+    "HomeBannerSlide": {
+      "title": "HomeBannerSlide",
+      "description": "Pure image slide for the auto-sliding home banner managed by Admin",
+      "type": "object",
+      "properties": {
+        "imagePresetKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "linkedBookId": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imagePresetKey", "displayOrder", "active", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global AdMob, payment, and platform configuration",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "privacyPolicyUrl": { "type": "string" },
+        "termsUrl": { "type": "string" },
+        "maxPdfUploadMb": { "type": "integer" },
+        "rewardedAdsEnabled": { "type": "boolean" },
+        "rewardMinutesPerAd": { "type": "integer" },
+        "maxRewardedAdsPerDay": { "type": "integer" },
+        "dailyFreeReadingMinutes": { "type": "integer" },
+        "rewardCooldownSeconds": { "type": "integer" },
+        "rewardExpirationHours": { "type": "integer" },
+        "rewardedAdUnitId": { "type": "string" },
+        "bannerAdsEnabled": { "type": "boolean" },
+        "bannerAdUnitId": { "type": "string" },
+        "bannerOnHome": { "type": "boolean" },
+        "bannerOnExplore": { "type": "boolean" },
+        "bannerOnDetails": { "type": "boolean" },
+        "bannerOnReader": { "type": "boolean" },
+        "playBillingEnabled": { "type": "boolean" },
+        "upiEnabled": { "type": "boolean" },
+        "razorpayEnabled": { "type": "boolean" }
+      },
+      "required": [
+        "platformName", "appVersion", "supportEmail", "privacyPolicyUrl", "termsUrl",
+        "maxPdfUploadMb", "rewardedAdsEnabled", "rewardMinutesPerAd", "maxRewardedAdsPerDay",
+        "dailyFreeReadingMinutes", "rewardCooldownSeconds", "rewardExpirationHours",
+        "rewardedAdUnitId", "bannerAdsEnabled", "bannerAdUnitId", "bannerOnHome",
+        "bannerOnExplore", "bannerOnDetails", "bannerOnReader", "playBillingEnabled", "upiEnabled"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles keyed by Firebase Auth UID"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Elevated admin lookup markers"
+    },
+    "/users/{userId}/reading_progress/{bookId}": {
+      "schema": { "$ref": "#/entities/ReadingProgress" },
+      "description": "User reading progress per book"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User PDF page bookmarks"
+    },
+    "/users/{userId}/reading_credits/{creditId}": {
+      "schema": { "$ref": "#/entities/ReadingCredit" },
+      "description": "User daily free and rewarded reading credit balance"
+    },
+    "/users/{userId}/downloads/{bookId}": {
+      "schema": { "$ref": "#/entities/DownloadRecord" },
+      "description": "User offline PDF download metadata"
+    },
+    "/users/{userId}/notification_reads/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationRead" },
+      "description": "User notification read markers"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Catalog categories"
+    },
+    "/subcategories/{subcategoryId}": {
+      "schema": { "$ref": "#/entities/Subcategory" },
+      "description": "Catalog subcategories"
+    },
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "E-Book catalog"
+    },
+    "/books/{bookId}/reviews/{reviewerUid}": {
+      "schema": { "$ref": "#/entities/BookReview" },
+      "description": "Per-user review for an E-Book"
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "User book entitlements keyed by {uid}_{bookId}"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment receipts and refund history"
+    },
+    "/reading_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ReadingSession" },
+      "description": "User reading session durations"
+    },
+    "/reward_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AdRewardEvent" },
+      "description": "Rewarded ad transactions keyed by {uid}_{rewardTransactionId}"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Platform broadcasts and user notifications"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support and copyright complaint tickets"
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Admin audit trail"
+    },
+    "/home_banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/HomeBannerSlide" },
+      "description": "Admin-managed image slider slides for the Student Home Screen"
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform configuration (doc id: global)"
+    }
+  }
+}

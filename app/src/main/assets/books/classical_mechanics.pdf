@@ -1,0 +1,230 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 839 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Engineering Physics & Mechanics  |  Dr. Kavita Iyer) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 1: Kinematics & Newton's Laws) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (1.1 Inertial Frames) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Position r\(t\), velocity v = dr/dt, and acceleration a = dv/dt govern motion.) Tj
+54 638 Td (Newton's Second Law relates net force to momentum change: F = dp/dt.) Tj
+ET
+0.95 0.96 0.98 rg 54 614 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 618 Td (F_net = m * a = d\(m * v\) / dt) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 1 of 6) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 691 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Engineering Physics & Mechanics  |  Dr. Kavita Iyer) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 2: Work, Energy & Conservation) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (2.1 Conservative Fields) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Work done by conservative forces depends only on endpoints: F = -grad\(U\).) Tj
+54 638 Td (Total mechanical energy E = K + U remains conserved without dissipation.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 2 of 6) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 634 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Engineering Physics & Mechanics  |  Dr. Kavita Iyer) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 3: Rotational Dynamics) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (3.1 Torque & Moment of Inertia) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Angular momentum L = r x p obeys dL/dt = tau_ext.) Tj
+54 638 Td (Parallel Axis Theorem: I = I_cm + M * d^2.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 3 of 6) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 608 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Engineering Physics & Mechanics  |  Dr. Kavita Iyer) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 4: Oscillations & Waves) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (4.1 Simple Harmonic Motion) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Restoring force F = -kx yields x\(t\) = A cos\(omega*t + phi\), omega = sqrt\(k/m\).) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 4 of 6) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 617 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Engineering Physics & Mechanics  |  Dr. Kavita Iyer) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 5: Fluid Mechanics Basics) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (5.1 Continuity & Bernoulli Equation) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Incompressible steady streamline flow satisfies P + 0.5*rho*v^2 + rho*g*h = const.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 5 of 6) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 641 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Engineering Physics & Mechanics  |  Dr. Kavita Iyer) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 6: Formula Reference Sheet) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (6.1 Essential Equations) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Escape velocity: v_e = sqrt\(2GM / R\).) Tj
+54 638 Td (Damped oscillator quality factor: Q = omega_0 / \(2 * gamma\).) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 6 of 6) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000149 00000 n 
+0000000224 00000 n 
+0000000294 00000 n 
+0000000362 00000 n 
+0000001252 00000 n 
+0000001398 00000 n 
+0000002140 00000 n 
+0000002286 00000 n 
+0000002972 00000 n 
+0000003120 00000 n 
+0000003780 00000 n 
+0000003928 00000 n 
+0000004597 00000 n 
+0000004745 00000 n 
+0000005438 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+5586
+%%EOF

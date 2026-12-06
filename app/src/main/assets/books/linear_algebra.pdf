@@ -1,0 +1,239 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 952 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Linear Algebra & Matrices  |  Dr. Vikramaditya Rao) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 1: Vector Spaces & Span) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (1.1 Linear Combinations) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Vectors in R^n support addition and scalar multiplication. A set of vectors) Tj
+54 638 Td (is linearly independent when only the trivial zero combination yields 0.) Tj
+ET
+0.95 0.96 0.98 rg 54 614 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 618 Td (c1*v1 + c2*v2 + ... + ck*vk = 0  ==>  c1 = c2 = ... = ck = 0) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 598 Td (The dimension of a subspace equals the number of vectors in any basis.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 1 of 6) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 756 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Linear Algebra & Matrices  |  Dr. Vikramaditya Rao) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 2: Matrix Transformations) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (2.1 Linear Maps & Rank-Nullity) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Every m x n matrix A defines a linear map T\(x\) = Ax from R^n to R^m.) Tj
+54 638 Td (Rank-Nullity Theorem: rank\(A\) + nullity\(A\) = n.) Tj
+54 618 Td (Gaussian elimination reduces A to Row Echelon Form in O\(n^3\) operations.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 2 of 6) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 759 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Linear Algebra & Matrices  |  Dr. Vikramaditya Rao) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 3: Determinants & Inverses) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (3.1 Geometric Volume Scaling) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (det\(A\) measures signed volume scaling; A is invertible iff det\(A\) != 0.) Tj
+ET
+0.95 0.96 0.98 rg 54 634 504 18 re f
+BT /F3 10 Tf 0.06 0.11 0.21 rg
+62 638 Td (det\([[a, b], [c, d]]\) = ad - bc) Tj
+ET BT /F2 11.5 Tf 0.16 0.20 0.28 rg
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 3 of 6) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 773 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Linear Algebra & Matrices  |  Dr. Vikramaditya Rao) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 4: Eigenvalues & Diagonalization) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (4.1 Characteristic Polynomial) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Non-zero vector v is an eigenvector with eigenvalue lambda if Av = lambda*v.) Tj
+54 638 Td (Solve det\(A - lambda*I\) = 0 to find eigenvalues.) Tj
+54 618 Td (Symmetric real matrices always admit orthogonal eigenbases \(Spectral Theorem\).) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 4 of 6) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 698 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Linear Algebra & Matrices  |  Dr. Vikramaditya Rao) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 5: Singular Value Decomposition) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (5.1 SVD & Principal Components) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (Any real matrix factors as A = U * Sigma * V^T, powering PCA dimensionality) Tj
+54 638 Td (reduction, recommender systems, and pseudoinverse least-squares fitting.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 5 of 6) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 645 >>
+stream
+BT
+/F1 11 Tf
+0.21 0.42 0.90 rg
+54 756 Td (Linear Algebra & Matrices  |  Dr. Vikramaditya Rao) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 744 m 558 744 l S
+BT
+/F1 20 Tf
+0.06 0.11 0.21 rg
+54 712 Td (Chapter 6: Solved Problem Set) Tj
+ET
+BT
+/F2 11.5 Tf
+0.16 0.20 0.28 rg
+/F1 13 Tf 0.06 0.11 0.21 rg 54 678 Td (6.1 Exercises) Tj /F2 11.5 Tf 0.16 0.20 0.28 rg
+54 658 Td (1. Find eigenvalues of [[4, 1], [2, 3]]. \(Answer: 5 and 2\).) Tj
+54 638 Td (2. Orthonormalize {\(1,1,0\), \(1,0,1\)} using Gram-Schmidt.) Tj
+ET
+0.85 0.88 0.93 RG 0.8 w 54 58 m 558 58 l S
+BT /F2 10 Tf 0.35 0.40 0.50 rg
+54 40 Td (StudyShelf Academic Edition) Tj
+490 40 Td (Page 6 of 6) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000149 00000 n 
+0000000224 00000 n 
+0000000294 00000 n 
+0000000362 00000 n 
+0000001365 00000 n 
+0000001511 00000 n 
+0000002318 00000 n 
+0000002464 00000 n 
+0000003275 00000 n 
+0000003423 00000 n 
+0000004248 00000 n 
+0000004396 00000 n 
+0000005146 00000 n 
+0000005294 00000 n 
+0000005991 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+6139
+%%EOF
